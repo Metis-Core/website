@@ -85,17 +85,17 @@ export default function HomeHero() {
           {...fade(0.16)}
           className="text-[1.75rem] sm:text-5xl lg:text-[4.75rem] font-bold leading-[1.08] text-white text-balance"
         >
-          Coverage is not
+          Stop chasing numbers.
           <br />
-          <span className="text-[var(--accent-blue)]">a data system.</span>
+          <span className="text-[var(--accent-blue)]">Start using them.</span>
         </motion.h1>
 
         <motion.p
           {...fade(0.24)}
           className="text-sm sm:text-base text-[var(--graphite-grey)] max-w-xl leading-relaxed px-1"
         >
-          Uganda&apos;s 4G reaches almost everyone. Most organizations still run on Excel,
-          paper folders, and departmental silos. That analog default is the work Metis is built for.
+          Reports that take weeks. Figures that differ in every file. Records only one person can find.
+          Metis brings your organisation&apos;s data into one trusted place and puts it to work.
         </motion.p>
 
         <motion.div {...fade(0.32)} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 w-full sm:w-auto max-w-md sm:max-w-none">
@@ -119,15 +119,15 @@ export default function HomeHero() {
           className="mt-4 w-full max-w-lg grid grid-cols-2 gap-6 text-left sm:text-center"
         >
           <div>
-            <p className="text-3xl sm:text-5xl font-bold text-white tabular-nums leading-none">96%</p>
+            <p className="text-2xl sm:text-4xl font-bold text-white tabular-nums leading-none">Weeks → hours</p>
             <p className="mt-2 text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[var(--graphite-grey)]">
-              4G coverage
+              month-end reporting
             </p>
           </div>
           <div>
-            <p className="text-3xl sm:text-5xl font-bold text-[var(--accent-blue)] tabular-nums leading-none">28%</p>
+            <p className="text-2xl sm:text-4xl font-bold text-[var(--accent-blue)] tabular-nums leading-none">1</p>
             <p className="mt-2 text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[var(--graphite-grey)]">
-              actually online
+              version of the truth
             </p>
           </div>
         </motion.div>
@@ -135,7 +135,7 @@ export default function HomeHero() {
           {...fade(0.5)}
           className="text-[11px] sm:text-xs text-[var(--graphite-grey)] max-w-md leading-relaxed"
         >
-          Coverage is not usage. That gap is where Ugandan institutions stall — in Excel, folders, and silos.
+          For NGOs, SMEs, corporations, and government — anywhere work still runs on Excel, paper, and WhatsApp.
         </motion.p>
       </div>
     </section>

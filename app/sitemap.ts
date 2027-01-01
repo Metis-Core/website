@@ -12,6 +12,8 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
   { path: '/careers',       changeFrequency: 'daily',   priority: 0.8 },
   { path: '/contact',       changeFrequency: 'yearly',  priority: 0.6 },
   { path: '/feedback',      changeFrequency: 'yearly',  priority: 0.4 },
+  { path: '/privacy',       changeFrequency: 'yearly',  priority: 0.3 },
+  { path: '/terms',         changeFrequency: 'yearly',  priority: 0.3 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

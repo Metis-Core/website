@@ -17,6 +17,14 @@ function slugify(s: string) {
     .slice(0, 80);
 }
 
+function isHttpsUrl(value: string) {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function parseList(input: string): string[] {
   return input
     .split(/\r?\n/)
@@ -108,22 +116,25 @@ export async function createProductAction(_prev: FormState, formData: FormData):
   const color = String(formData.get('color') ?? '#737373').trim();
   const features = parseList(String(formData.get('features') ?? ''));
   const link = String(formData.get('link') ?? '').trim() || null;
+  const websiteUrl = String(formData.get('website_url') ?? '').trim() || null;
   const sortOrder = Number(formData.get('sort_order') ?? 0) || 0;
   const isActive = formData.get('is_active') === 'on' || formData.get('is_active') === 'true';
 
   if (title.length < 2) return { error: 'Title is required.' };
   if (!slug) return { error: 'Slug is required.' };
   if (description.length < 10) return { error: 'Description must be at least 10 characters.' };
+  if (websiteUrl && !isHttpsUrl(websiteUrl)) return { error: 'Website URL must be a full https:// address.' };
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.from('products').insert({
-    slug, title, subtitle, description, icon, color, features, link,
+    slug, title, subtitle, description, icon, color, features, link, website_url: websiteUrl,
     sort_order: sortOrder, is_active: isActive,
   });
   if (error) return { error: error.message };
 
   revalidatePath('/admin/products');
   revalidatePath('/products');
+  revalidatePath('/');
   redirect('/admin/products');
 }
 
@@ -137,22 +148,25 @@ export async function updateProductAction(id: string, _prev: FormState, formData
   const color = String(formData.get('color') ?? '#737373').trim();
   const features = parseList(String(formData.get('features') ?? ''));
   const link = String(formData.get('link') ?? '').trim() || null;
+  const websiteUrl = String(formData.get('website_url') ?? '').trim() || null;
   const sortOrder = Number(formData.get('sort_order') ?? 0) || 0;
   const isActive = formData.get('is_active') === 'on' || formData.get('is_active') === 'true';
 
   if (title.length < 2) return { error: 'Title is required.' };
   if (!slug) return { error: 'Slug is required.' };
   if (description.length < 10) return { error: 'Description must be at least 10 characters.' };
+  if (websiteUrl && !isHttpsUrl(websiteUrl)) return { error: 'Website URL must be a full https:// address.' };
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.from('products').update({
-    slug, title, subtitle, description, icon, color, features, link,
+    slug, title, subtitle, description, icon, color, features, link, website_url: websiteUrl,
     sort_order: sortOrder, is_active: isActive,
   }).eq('id', id);
   if (error) return { error: error.message };
 
   revalidatePath('/admin/products');
   revalidatePath('/products');
+  revalidatePath('/');
   redirect('/admin/products');
 }
 
@@ -163,6 +177,7 @@ export async function deleteProductAction(id: string) {
   if (error) throw new Error(error.message);
   revalidatePath('/admin/products');
   revalidatePath('/products');
+  revalidatePath('/');
 }
 
 // ---------------------------- Career positions ------------------------------

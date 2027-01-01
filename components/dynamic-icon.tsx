@@ -12,6 +12,7 @@ import AccessTimeOutlined from '@mui/icons-material/AccessTimeOutlined';
 import Extension from '@mui/icons-material/Extension';
 import CloudOutlined from '@mui/icons-material/CloudOutlined';
 import Insights from '@mui/icons-material/Insights';
+import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
 
 const REGISTRY = {
   Storage,
@@ -27,6 +28,7 @@ const REGISTRY = {
   Extension,
   CloudOutlined,
   Insights,
+  CampaignOutlined,
 } as const satisfies Record<string, React.ComponentType<SvgIconProps>>;
 
 export type IconName = keyof typeof REGISTRY;

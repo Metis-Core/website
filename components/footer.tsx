@@ -104,7 +104,7 @@ const Footer: FC = () => {
                 <Mail size={18} /> info@metisanalytica.com
               </Link>
               <Typography variant="body2" sx={{ color: brand.graphiteGrey }}>
-                Diana Nansereko (CEO) — 0787364428
+                Diana Nansereko (CEO) — +256 790 124321
               </Typography>
               <Typography variant="body2" sx={{ color: brand.graphiteGrey }}>
                 Mariam Mugisha (CMO) — 0773102366
@@ -126,9 +126,22 @@ const Footer: FC = () => {
             <Typography variant="body2" sx={{ color: brand.graphiteGrey }}>
               © {currentYear} Metis Analytica. All rights reserved.
             </Typography>
-            <Typography variant="body2" sx={{ color: brand.graphiteGrey }}>
-              Reliable Data. Smarter Operations.
-            </Typography>
+            <Stack direction="row" spacing={2.5}>
+              {[
+                { href: '/privacy', label: 'Privacy' },
+                { href: '/terms', label: 'Terms' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  component={NextLink}
+                  href={item.href}
+                  variant="body2"
+                  sx={{ color: brand.graphiteGrey, textDecoration: 'none', '&:hover': { color: '#fff' } }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </Stack>
           </Box>
         </Box>
       </Container>

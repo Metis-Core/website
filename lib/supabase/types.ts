@@ -49,6 +49,7 @@ export interface Product {
   color: string;
   features: string[];
   link: string | null;
+  website_url: string | null;
   sort_order: number;
   is_active: boolean;
   created_at: string;

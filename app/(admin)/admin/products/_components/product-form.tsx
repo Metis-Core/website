@@ -85,6 +85,14 @@ export default function ProductForm({
           />
         </Box>
         <TextField
+          label="Website URL"
+          name="website_url"
+          type="url"
+          defaultValue={product?.website_url ?? ''}
+          fullWidth
+          helperText="Optional. For products with their own site, e.g. https://abysocials.com"
+        />
+        <TextField
           label="Features (one per line)"
           name="features"
           multiline

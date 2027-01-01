@@ -43,28 +43,34 @@ on conflict (slug) do update set
   is_active = true;
 
 -- ---------------------------------- Products --------------------------------
-insert into public.products (slug, title, subtitle, description, icon, color, features, link, sort_order)
+-- Requires migrations/0006_product_website_url.sql.
+insert into public.products (slug, title, subtitle, description, icon, color, features, link, website_url, sort_order)
 values
+  ('aby-socials', 'Aby Socials', 'AI Social Media Management',
+   'AI that plans, publishes, and tracks your social media. Describe a goal, approve a week of drafts, and Aby Socials posts on schedule and reports how every post performs — for individuals, creators, and companies.',
+   'CampaignOutlined', '#7c3aed',
+   array['AI-drafted weekly content calendars — nothing posts until you approve','One idea, tuned for every platform and its character limits','Reliable scheduling with automatic retries and no double posts','Engagement analytics that show how each post grows','Team workspaces with owner, admin, editor, and viewer roles'],
+   '/products/aby-socials', 'https://abysocials.com', 0),
   ('metis-database', 'Metis Database', 'Enterprise Data Platform',
    'A centralized, sovereign data repository designed for institutions. Metis Database unifies data from multiple sources into a single source of truth.',
    'Storage', '#737373',
    array['Multi-source data integration','Real-time synchronization','Scalable architecture','Advanced query optimization'],
-   '/products/metis-database', 1),
+   '/products/metis-database', null, 1),
   ('metis-security', 'Metis Security', 'Data Protection & Governance',
    'Enterprise-grade security framework embedded at every layer. Metis Security ensures your data is protected, compliant, and governed.',
    'SecurityOutlined', '#dc004e',
    array['End-to-end encryption','Role-based access control','Audit trails & compliance','Data residency management'],
-   '/products/metis-security', 2),
+   '/products/metis-security', null, 2),
   ('data-sharing', 'Metis Data Sharing', 'Secure Data Collaboration',
    'Enable secure, auditable data sharing across teams and departments. Metis Data Sharing maintains control while enabling collaboration.',
    'ShareOutlined', '#00897b',
    array['Granular permission controls','Secure data mesh architecture','Audit-ready collaboration','Cross-organizational sharing'],
-   '/products/data-sharing', 3),
+   '/products/data-sharing', null, 3),
   ('metis-analytics', 'Metis Analytics', 'Intelligence & Insights',
    'Transform raw data into actionable intelligence. Metis Analytics provides real-time dashboards, predictive models, and decision support.',
    'Analytics', '#f57c00',
    array['Real-time dashboards','Predictive analytics','Custom reporting','AI-powered insights'],
-   '/products/metis-analytics', 4)
+   '/products/metis-analytics', null, 4)
 on conflict (slug) do update set
   title = excluded.title,
   subtitle = excluded.subtitle,
@@ -73,6 +79,7 @@ on conflict (slug) do update set
   color = excluded.color,
   features = excluded.features,
   link = excluded.link,
+  website_url = excluded.website_url,
   sort_order = excluded.sort_order,
   is_active = true;
 

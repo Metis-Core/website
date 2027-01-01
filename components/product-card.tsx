@@ -24,6 +24,7 @@ interface ProductCardProps {
   features: string[];
   color: string;
   link: string;
+  websiteUrl?: string | null;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({
@@ -34,7 +35,10 @@ const ProductCard: React.FC<ProductCardProps> = ({
   features,
   color,
   link,
+  websiteUrl,
 }) => {
+  const host = websiteUrl ? new URL(websiteUrl).host : null;
+
   return (
     <MorphingDialog
       transition={{
@@ -51,6 +55,15 @@ const ProductCard: React.FC<ProductCardProps> = ({
         }}
         className='flex max-w-full flex-col overflow-hidden border bg-white dark:border-zinc-50/10 dark:bg-zinc-900 transition-all duration-300 hover:shadow-lg h-full cursor-pointer p-6'
       >
+          {host && (
+            <span
+              className='self-center mb-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold'
+              style={{ color, backgroundColor: `${color}14` }}
+            >
+              <span className='size-1.5 rounded-full' style={{ backgroundColor: color }} />
+              Live · {host}
+            </span>
+          )}
           <div className='flex justify-center mb-4'>
             <Box sx={{ display: 'flex', justifyContent: 'center', color, mb: 2 }}>
               {icon}
@@ -166,6 +179,27 @@ const ProductCard: React.FC<ProductCardProps> = ({
                   Explore {title}
                 </Button>
               </Link>
+              {websiteUrl && (
+                <Button
+                  component='a'
+                  href={websiteUrl}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  fullWidth
+                  variant='outlined'
+                  sx={{
+                    borderColor: color,
+                    color,
+                    fontWeight: 600,
+                    textTransform: 'none',
+                    py: 1.5,
+                    mt: 1.5,
+                    '&:hover': { borderColor: color, backgroundColor: `${color}0d` },
+                  }}
+                >
+                  Visit {host} ↗
+                </Button>
+              )}
             </MorphingDialogDescription>
           </div>
           <MorphingDialogClose className='absolute top-4 right-4' />
