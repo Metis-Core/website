@@ -44,6 +44,27 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const features = Array.isArray(product.features) ? product.features : [];
+  const host = product.website_url ? new URL(product.website_url).host : null;
+
+  const actions = product.website_url ? (
+    <>
+      <CustomButton href={product.website_url} target="_blank" rel="noopener noreferrer" variant="contained">
+        Visit {host} ↗
+      </CustomButton>
+      <CustomButton href="/contact" variant="outlined">
+        Talk to Us
+      </CustomButton>
+    </>
+  ) : (
+    <>
+      <CustomButton href="/consultation?type=demo" variant="contained">
+        Request a Demo
+      </CustomButton>
+      <CustomButton href="/contact" variant="outlined">
+        Contact Sales
+      </CustomButton>
+    </>
+  );
 
   return (
     <>
@@ -52,12 +73,7 @@ export default async function ProductDetailPage({
         subtitle={product.subtitle ?? undefined}
         description={product.description}
       >
-        <CustomButton href="/consultation?type=demo" variant="contained">
-          Request a Demo
-        </CustomButton>
-        <CustomButton href="/contact" variant="outlined">
-          Contact Sales
-        </CustomButton>
+        {actions}
       </Hero>
 
       <PageSection>
@@ -135,7 +151,7 @@ export default async function ProductDetailPage({
                       {product.subtitle ?? 'Metis Solution'}
                     </Typography>
                     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                      Backed by an enterprise-grade stack
+                      {host ? `Built and run by Metis Analytica · ${host}` : 'Backed by an enterprise-grade stack'}
                     </Typography>
                   </Box>
                 </Box>
@@ -150,16 +166,15 @@ export default async function ProductDetailPage({
       </PageSection>
 
       <CtaBand
-        title={`Ready to See ${product.title} in Action?`}
-        description={`Explore how ${product.title} fits your data strategy — and how Metis can help you implement it.`}
+        title={host ? `Try ${product.title} today` : `Ready to See ${product.title} in Action?`}
+        description={
+          host
+            ? `${product.title} is live at ${host}. Questions about using it in your organisation? Talk to our team.`
+            : `Explore how ${product.title} fits your data strategy — and how Metis can help you implement it.`
+        }
         actions={
           <>
-            <CustomButton href="/consultation?type=demo" variant="contained">
-              Schedule a Demo
-            </CustomButton>
-            <CustomButton href="/contact" variant="outlined">
-              Contact Sales
-            </CustomButton>
+            {actions}
           </>
         }
       />

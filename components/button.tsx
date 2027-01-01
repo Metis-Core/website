@@ -9,6 +9,8 @@ import { brand } from '@/lib/brand';
 interface CustomButtonProps extends Omit<MuiButtonProps, 'href'> {
   children: ReactNode;
   href?: string;
+  target?: string;
+  rel?: string;
 }
 
 const StyledButton = styled(MuiButton)(({ theme }) => ({

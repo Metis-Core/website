@@ -1,8 +1,9 @@
 import HomeHero from '@/app/(main)/_components/home-hero';
-import UsageGap from '@/app/(main)/_components/usage-gap';
+import EverydayExamples from '@/app/(main)/_components/everyday-examples';
 import ExcelTrap from '@/app/(main)/_components/excel-trap';
 import ProblemEvidence from '@/app/(main)/_components/problem-evidence';
 import FeatureCard from '@/components/feature-card';
+import ProductGrid from '@/components/product-grid';
 import CustomButton from '@/components/button';
 import PageSection from '@/components/page-section';
 import SectionHeading from '@/components/section-heading';
@@ -11,12 +12,12 @@ import { DynamicIcon } from '@/components/dynamic-icon';
 import StructuredData from '@/components/structured-data';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { accentAt } from '@/lib/brand';
-import type { Service } from '@/lib/supabase/types';
+import type { Product, Service } from '@/lib/supabase/types';
 
 export const metadata = {
-  title: 'Coverage is not a data system',
+  title: 'Stop chasing numbers. Start using them.',
   description:
-    'Uganda has 96% 4G coverage and 28% internet use. Metis Analytica dismantles the Excel trap — silos, dark data, and manual inertia — with a data operating system for NGOs, SMEs, corporations, and government.',
+    'Metis Analytica brings an organisation’s scattered spreadsheets, paper records, and systems into one trusted place — then automates the reporting and decisions that depend on them. For NGOs, SMEs, corporations, and government.',
   alternates: { canonical: '/' },
 };
 
@@ -29,13 +30,12 @@ const impact = [
 
 export default async function Home() {
   const supabase = await createSupabaseServerClient();
-  const { data } = await supabase
-    .from('services')
-    .select('*')
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true })
-    .limit(4);
-  const services = (data ?? []) as Service[];
+  const [servicesRes, productsRes] = await Promise.all([
+    supabase.from('services').select('*').eq('is_active', true).order('sort_order', { ascending: true }).limit(4),
+    supabase.from('products').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
+  ]);
+  const services = (servicesRes.data ?? []) as Service[];
+  const products = (productsRes.data ?? []) as Product[];
 
   return (
     <>
@@ -43,24 +43,19 @@ export default async function Home() {
       <HomeHero />
 
       <PageSection>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div>
-            <SectionHeading
-              align="left"
-              eyebrow="The usage gap"
-              title="4G covers the country. Work still happens in analog."
-              description="Of 100 people, 96 live under 4G. Only 28 actually use the internet. The remaining 68 are covered and unused — and that is where institutional intelligence goes dark. Generic websites sit on top of that mess. Metis starts underneath: one source of truth, then intelligence, then action."
-            />
-          </div>
-          <UsageGap />
-        </div>
+        <SectionHeading
+          eyebrow="Sound familiar?"
+          title="Everyday problems that are really data problems"
+          description="You don’t need to be a data expert to recognise these. Each one costs time and money — and each one has a fix."
+        />
+        <EverydayExamples />
       </PageSection>
 
       <PageSection muted>
         <SectionHeading
-          eyebrow="The Excel trap"
-          title="Institutional intelligence is trapped in files nobody else can use."
-          description="Dark data in isolated spreadsheets, paper, and ministry walls burns time, money, and service delivery. This is not a software shortage. It is fragmentation."
+          eyebrow="The real cost"
+          title="When data lives in scattered files, everyone pays for it."
+          description="Hours lost hunting for numbers, decisions made late or on guesswork, and services delayed while staff retype the same figures. The problem isn’t a lack of software — it’s that nothing is connected."
         />
         <div className="rounded-2xl bg-[var(--graphite-black)] px-4 py-8 sm:px-8 sm:py-10 mb-10">
           <ExcelTrap />
@@ -72,7 +67,7 @@ export default async function Home() {
         <SectionHeading
           eyebrow="The operating system"
           title="From viewing data to acting on it"
-          description="Metis designs, builds, and runs the layers that turn static reporting into automated work — without asking every officer to become an analyst."
+          description="Metis designs, builds, and runs the systems that turn static reports into automated work — without asking your staff to become data experts."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {services.map((service) => (
@@ -85,6 +80,20 @@ export default async function Home() {
               href="/services"
             />
           ))}
+        </div>
+      </PageSection>
+
+      <PageSection muted>
+        <SectionHeading
+          eyebrow="Products"
+          title="Software built by Metis"
+          description="Ready-to-use products on the same foundation we build for our clients — including Aby Socials, our AI social media manager."
+        />
+        <ProductGrid products={products} />
+        <div className="mt-8 flex justify-center">
+          <CustomButton href="/products" variant="outlined">
+            See all products
+          </CustomButton>
         </div>
       </PageSection>
 
@@ -108,7 +117,7 @@ export default async function Home() {
         <SectionHeading
           eyebrow="Why Metis"
           title="Not another website shop. A data custodian."
-          description="Uganda's ICT market is full of generic IT support. Almost none of it specializes in sovereign data architecture or automation engineering."
+          description="Plenty of companies build websites and fix computers. Few specialise in making an organisation’s data reliable, secure, and useful every day."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6">
@@ -121,12 +130,12 @@ export default async function Home() {
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6">
-            <p className="text-3xl sm:text-4xl font-bold text-[var(--foreground)] tabular-nums">5.6%</p>
+            <p className="text-3xl sm:text-4xl font-bold text-[var(--foreground)] tabular-nums">0</p>
             <p className="mt-2 text-sm font-semibold text-[var(--foreground)]">
-              of local-government staff routinely use a computer
+              client records sold, shared for advertising, or reused for our own products
             </p>
             <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-              Systems should execute routine work. Leadership gets performance intelligence; staff are not asked to become data clerks.
+              We are custodians, not owners. Your data is used only to deliver the work you hired us for, and returned or deleted when it ends.
             </p>
           </div>
         </div>

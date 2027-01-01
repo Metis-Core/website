@@ -30,8 +30,8 @@ export default function Contact() {
     {
       icon: <People sx={{ fontSize: 28 }} />,
       title: 'CEO',
-      value: 'Diana Nansereko · 0787364428',
-      href: 'tel:0787364428',
+      value: 'Diana Nansereko · +256 790 124321',
+      href: 'tel:+256790124321',
     },
     {
       icon: <People sx={{ fontSize: 28 }} />,
